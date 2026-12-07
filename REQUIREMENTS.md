@@ -24,6 +24,7 @@ where they apply.
 | 14 | 2026-10-06 | On Linux the ribbon leaves when logind announces a shutdown or restart, holding a delay lock on the system bus until it has gone; without the system bus it carries on as before. The Flatpak is granted `org.freedesktop.login1` on the system bus (FR-602, section 5). Measured on the FW13: with the ribbons running, 6 of 8 restarts hung GNOME Shell before; none did after. From ribbonkit v0.15.2; Oliver's finding of the same day. |
 | 15 | 2026-10-07 | On macOS the Dock never records WeatherRibbon as a recent app: the bundle declares `LSUIElement`, so the application checks in as an agent; ribbonkit refuses Wails' switch to a regular application during launch (FR-101, section 5). Measured from the Mac's log: a recents tile at every launch before; none in two log ins after. From ribbonkit v0.15.3; Oliver's finding of the same day. |
 | 16 | 2026-10-07 | A symbol's words name it as an everyday forecast does (`Light showers`, `Thundery snow showers`), as a sentence begins and without its variant, where they had been the code with its underscore made a space (`lightrainshowers day`); light snow showers and thunder finds its icon under the doubled s, as light sleet showers and thunder already did (FR-412, NFR-U-2). Oliver found `lightrainshowers day` as an icon's tooltip; his ruling on the names the same day. |
+| 17 | 2026-12-07 | A launch puts the ribbon where it was saved and keeps that place: a refit the page asks for before the launch has placed the ribbon waits for that placement, where it had read the window at Wails' centre and saved the centre as the ribbon's place (FR-503). Measured from the ribbon's log: placed at {0 160} on the left edge, shown at {1208 312}; the same at every launch after. From ribbonkit v1.0.0; Oliver's finding of the same day. |
 
 Source: Oliver's request of 2026-10-05 ("a weather forecast including today app, which has similar
 functionality to the TimeRibbon app" that learns TimeRibbon's lessons, resizing and opacity among
@@ -515,7 +516,8 @@ starts no drag. As TimeRibbon's FR-401, FR-402.
 flush against its orientation's home edge of the primary work area, centred; a window the desktop
 shows elsewhere at launch is placed again before its move settles. As TimeRibbon's FR-403.
 
-**FR-503 Placement persisted and restored** (Must). As TimeRibbon's FR-404 to FR-406.
+**FR-503 Placement persisted and restored** (Must; Amendment 17). As TimeRibbon's FR-404 to FR-406.
+Verified by: the kit's `TestAPageReportBeforeTheLaunchPlacementKeepsTheSavedPlace`; by hand.
 
 **FR-504 Scaling across monitors** (Must). The ribbon keeps its size in DIP across monitors, sized by
 the page's reported `devicePixelRatio`. As TimeRibbon's FR-407.
